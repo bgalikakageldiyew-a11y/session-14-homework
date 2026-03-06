@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Home · Flask Auth{% endblock %}
+{% block content %}
+  <div class="card">
+    <h1 class="h1">Session-based authentication</h1>
+    {% if g.user %}
+      <p class="muted">You’re logged in. Your session stores your user id.</p>
+      <div class="row">
+        <a class="btn btn-ghost" href="{{ url_for('whoami') }}">Check session (JSON)</a>
+      </div>
+    {% else %}
+      <p class="muted">Create an account, then log in. Passwords are hashed with Werkzeug.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="{{ url_for('register') }}">Sign up</a>
+        <a class="btn btn-ghost" href="{{ url_for('login') }}">Login</a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

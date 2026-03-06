@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Sign up · Flask Auth{% endblock %}
+{% block content %}
+  <div class="card">
+    <h1 class="h1">Create account</h1>
+    <form method="post" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+
+      <label class="label">
+        <span>Username</span>
+        <input class="input" name="username" autocomplete="username" required value="{{ username or '' }}" />
+      </label>
+
+      <label class="label">
+        <span>Password</span>
+        <input class="input" name="password" type="password" autocomplete="new-password" required minlength="8" />
+      </label>
+
+      <label class="label">
+        <span>Confirm password</span>
+        <input class="input" name="password2" type="password" autocomplete="new-password" required minlength="8" />
+      </label>
+
+      <button class="btn btn-primary" type="submit">Sign up</button>
+
+      <p class="muted">
+        Already have an account?
+        <a class="link" href="{{ url_for('login') }}">Login</a>
+      </p>
+    </form>
+  </div>
+{% endblock %}
